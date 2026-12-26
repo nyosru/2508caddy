@@ -77,6 +77,13 @@
 
 
 
+# дядясергей.рф
+xn--c1abaeby0cg8jb.xn--p1ai {
+    tls support@php-cat.com
+    import base
+    import 2309livewire
+}
+
 # ЦЕНТРДЗЮДО.РФ
 xn--d1aabj2ajkp7a5f.xn--p1ai {
     tls support@php-cat.com
@@ -503,6 +510,30 @@ xn--90abhcb4bohg6m.xn--p1acf {
         X-XSS-Protection "1; mode=block"
     }
 }
+
+
+# ==============================================
+# MAILU — почтовый сервер для нескольких доменов
+# ==============================================
+
+mail1.php-cat.com {
+    import tls1
+
+    encode gzip
+
+    reverse_proxy mailu_front:80 {
+        header_up Host {host}
+    }
+
+    log {
+        output file /data/logs/mailu-access.log {
+            roll_size 10MiB
+            roll_keep 5
+            roll_keep_for 168h
+        }
+    }
+}
+
 
 default_server {
     import base
