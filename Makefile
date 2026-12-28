@@ -1,6 +1,10 @@
 remove-laravel-network:
 	docker network rm laravel || echo "Network laravel_network does not exist"
 
+dd:
+	docker compose up -d --build --remove-orphans
+	docker restart caddy
+
 create_web_laravel:
 	@if ! docker network ls --format '{{.Name}}' | grep -w laravel > /dev/null; then \
 		echo " "; \

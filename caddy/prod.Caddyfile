@@ -358,7 +358,7 @@ xn--b1aybijq.xn--p1ai, svo.php-cat.com {
     root * /home/2410svo/public
 }
 
-api.php-cat.com, api3.php-cat.com {
+api.php-cat.ru, api.php-cat.com, api3.php-cat.com {
     import tls1
     import base
     php_fastcgi site_api:9000
